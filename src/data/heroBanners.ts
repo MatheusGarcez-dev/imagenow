@@ -1,5 +1,6 @@
 export type HeroBanner = {
   id: string;
+  /** Caminho sem extensão: existem as versões .avif e .jpg */
   src: string;
   srcMobile?: string;
   alt: string;
@@ -12,8 +13,8 @@ export type HeroBanner = {
 export const heroBanners: HeroBanner[] = [
   {
     id: "banner-1",
-    src: "/images/banner-1-hero-v2.png",
-    srcMobile: "/images/banner-1-hero-mobile.jpg",
+    src: "/images/banner-1-hero",
+    srcMobile: "/images/banner-1-hero-m",
     alt: "Convidadas sorrindo e mostrando fotos impressas da Imagenow em eventos",
     position: "center center",
     title: "Quando o evento termina,",
@@ -22,8 +23,8 @@ export const heroBanners: HeroBanner[] = [
   },
   {
     id: "banner-2",
-    src: "/images/banner-2-hero.png",
-    srcMobile: "/images/banner-2-hero-mobile.jpg",
+    src: "/images/banner-2-hero",
+    srcMobile: "/images/banner-2-hero-m",
     alt: "Grupo em celebração com tiras de foto e adereços Imagenow",
     position: "center center",
     title: "Entra no ritmo",
@@ -32,8 +33,8 @@ export const heroBanners: HeroBanner[] = [
   },
   {
     id: "banner-3",
-    src: "/images/banner-3-hero.png",
-    srcMobile: "/images/banner-3-hero-mobile.jpg",
+    src: "/images/banner-3-hero",
+    srcMobile: "/images/banner-3-hero-m",
     alt: "Convidados com adereços e energia de festa Imagenow",
     position: "center center",
     title: "Impressa. Digital.",

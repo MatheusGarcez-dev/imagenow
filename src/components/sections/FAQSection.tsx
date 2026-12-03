@@ -1,12 +1,46 @@
-import { useId, useState } from "react";
+import { useId, useState, lazy, Suspense, useEffect, useRef } from "react";
 import { Plus } from "lucide-react";
 import { faqItems } from "@/data/faq";
 import { messages } from "@/data/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { AnimatedButton } from "@/components/ui/AnimatedButton";
-import Aurora from "@/components/ui/Aurora";
 import { Reveal, RevealStagger } from "@/components/ui/Reveal";
 import "./FAQSection.css";
+
+const Aurora = lazy(() => import("@/components/ui/Aurora"));
+
+/** Carrega o efeito WebGL só quando a seção se aproxima da tela. */
+function LazyAurora() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="faq__aurora" aria-hidden="true">
+      {visible ? (
+        <Suspense fallback={null}>
+          <Aurora colorStops={["#EC4899", "#EF4444", "#7C3AED"]} amplitude={1} blend={0.5} />
+        </Suspense>
+      ) : null}
+    </div>
+  );
+}
 
 export function FAQSection() {
   const baseId = useId();
@@ -25,13 +59,7 @@ export function FAQSection() {
     <section className="faq" aria-labelledby="faq-title">
       <div className="wrap">
         <div className="faq__stage">
-          <div className="faq__aurora" aria-hidden="true">
-            <Aurora
-              colorStops={["#EC4899", "#EF4444", "#7C3AED"]}
-              amplitude={1}
-              blend={0.5}
-            />
-          </div>
+          <LazyAurora />
           <div className="faq__scrim" aria-hidden="true" />
           <div className="faq__stage-inner">
         <Reveal variant="fade-blur" className="faq__intro">
@@ -97,7 +125,6 @@ export function FAQSection() {
             href={createWhatsAppUrl(messages.duvidas)}
             external
             variant="whatsapp"
-            aria-label="Falar com a Imagenow no WhatsApp sobre dúvidas"
           >
             Ainda tem dúvidas? Fale com a Imagenow
           </AnimatedButton>

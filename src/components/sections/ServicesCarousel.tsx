@@ -352,7 +352,7 @@ function ServiceCard({
             alt=""
             width={640}
             height={800}
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             decoding="async"
             onError={() => setImageFailed(true)}
@@ -372,7 +372,7 @@ function ServiceCard({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             onPlaying={() => setVideoPlaying(true)}
             onError={() => setVideoFailed(true)}
           />
@@ -389,7 +389,7 @@ function ServiceCard({
 
       {stamped ? (
         <img
-          src="/images/carimbo-v2.png"
+          src="/images/carimbo-v2-sm.png"
           alt="Desenvolvido pela Imagenow"
           width={600}
           height={482}

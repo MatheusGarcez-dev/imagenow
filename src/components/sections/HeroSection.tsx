@@ -1,15 +1,57 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heroBanners, HERO_BANNER_DURATION } from "@/data/heroBanners";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import Silk from "@/components/Silk";
+
+const Silk = lazy(() => import("@/components/Silk"));
+
+/** O fundo em WebGL só entra em telas grandes e depois que a página terminou de carregar. */
+function useDeferredSilk(reduced: boolean) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(() => setReady(true), {
+          timeout: 4000,
+        });
+      } else {
+        timeoutId = globalThis.setTimeout(() => setReady(true), 2500);
+      }
+    };
+
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+
+    return () => {
+      window.removeEventListener("load", start);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
+    };
+  }, [reduced]);
+
+  return ready;
+}
 import "./HeroSection.css";
 
 gsap.registerPlugin(useGSAP);
 
 export function HeroSection() {
   const reduced = useReducedMotion();
+  const showSilk = useDeferredSilk(reduced);
   const rootRef = useRef<HTMLElement>(null);
   const slidesRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -26,7 +68,9 @@ export function HeroSection() {
       const root = slidesRef.current;
       if (!root || animatingRef.current) return;
 
-      const slides = Array.from(root.querySelectorAll<HTMLElement>(".hero__slide"));
+      const slides = Array.from(
+        root.querySelectorAll<HTMLElement>(".hero__slide"),
+      );
       if (!slides.length) return;
 
       const next = ((index % slides.length) + slides.length) % slides.length;
@@ -43,7 +87,10 @@ export function HeroSection() {
 
       if (reduced || instant) {
         slides.forEach((slide, i) => {
-          gsap.set(slide, { autoAlpha: i === next ? 1 : 0, zIndex: i === next ? 2 : 0 });
+          gsap.set(slide, {
+            autoAlpha: i === next ? 1 : 0,
+            zIndex: i === next ? 2 : 0,
+          });
         });
         activeRef.current = next;
         setActive(next);
@@ -67,7 +114,12 @@ export function HeroSection() {
         },
       });
 
-      tl.fromTo(nextSlide, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1 }, 0);
+      tl.fromTo(
+        nextSlide,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 1.1 },
+        0,
+      );
 
       if (nextImg) {
         tl.fromTo(
@@ -88,7 +140,13 @@ export function HeroSection() {
         tl.fromTo(
           copyRef.current.children,
           { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: "power2.out" },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.06,
+            ease: "power2.out",
+          },
           0.15,
         );
       }
@@ -119,9 +177,9 @@ export function HeroSection() {
       gsap.set(slides, { autoAlpha: 0, zIndex: 0 });
       gsap.set(slides[0], { autoAlpha: 1, zIndex: 2 });
 
-      if (!reduced && copyRef.current) {
+      if (!reduced) {
         gsap.fromTo(
-          [root.parentElement, copyRef.current, ".hero__pager"],
+          [".hero__pager"],
           { opacity: 0, y: 18 },
           {
             opacity: 1,
@@ -152,9 +210,17 @@ export function HeroSection() {
 
   return (
     <section ref={rootRef} className="hero" aria-roledescription="carrossel">
-      {!reduced ? (
+      {showSilk ? (
         <div className="hero__silk" aria-hidden="true">
-          <Silk speed={5} scale={1} color="#2a242e" noiseIntensity={1.5} rotation={0} />
+          <Suspense fallback={null}>
+            <Silk
+              speed={5}
+              scale={1}
+              color="#2a242e"
+              noiseIntensity={1.5}
+              rotation={0}
+            />
+          </Suspense>
         </div>
       ) : null}
 
@@ -162,21 +228,35 @@ export function HeroSection() {
         <div className="hero__slides" ref={slidesRef} aria-hidden="true">
           {heroBanners.map((banner, index) => (
             <div key={banner.id} className="hero__slide">
-              <picture>
-                {banner.srcMobile ? (
-                  <source media="(max-width: 767px)" srcSet={banner.srcMobile} />
-                ) : null}
-                <img
-                  src={banner.src}
-                  alt=""
-                  width={1920}
-                  height={1080}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  decoding="async"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  style={{ objectPosition: banner.position ?? "center center" }}
-                />
-              </picture>
+                <picture>
+                  {banner.srcMobile ? (
+                    <>
+                      <source
+                        media="(max-width: 767px)"
+                        type="image/avif"
+                        srcSet={`${banner.srcMobile}.avif`}
+                      />
+                      <source
+                        media="(max-width: 767px)"
+                        type="image/jpeg"
+                        srcSet={`${banner.srcMobile}.jpg`}
+                      />
+                    </>
+                  ) : null}
+                  <source type="image/avif" srcSet={`${banner.src}.avif`} />
+                  <img
+                    src={`${banner.src}.jpg`}
+                    alt=""
+                    width={1920}
+                    height={1080}
+                    fetchPriority={index === 0 ? "high" : "low"}
+                    decoding={index === 0 ? "sync" : "async"}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    style={{
+                      objectPosition: banner.position ?? "center center",
+                    }}
+                  />
+                </picture>
             </div>
           ))}
         </div>
@@ -189,14 +269,20 @@ export function HeroSection() {
             {current.titleAccent ? (
               <>
                 <br />
-                <span className="hero__title-accent">{current.titleAccent}</span>
+                <span className="hero__title-accent">
+                  {current.titleAccent}
+                </span>
               </>
             ) : null}
           </h1>
           {current.lead ? <p className="hero__lead">{current.lead}</p> : null}
         </div>
 
-        <div className="hero__pager" role="tablist" aria-label="Banners do hero">
+        <div
+          className="hero__pager"
+          role="tablist"
+          aria-label="Banners do hero"
+        >
           {heroBanners.map((banner, index) => (
             <button
               key={banner.id}

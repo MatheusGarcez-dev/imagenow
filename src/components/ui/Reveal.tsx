@@ -89,14 +89,14 @@ export function Reveal({
       gsap.fromTo(
         el,
         {
-          autoAlpha: 0,
+          opacity: 0,
           y: moveY,
           x: moveX,
           scale: mobile ? 1 : (preset.scale ?? 1),
           ...(useBlur ? { filter: `blur(${fromBlur}px)` } : {}),
         },
         {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           x: 0,
           scale: 1,
@@ -183,14 +183,14 @@ export function RevealStagger({
       gsap.fromTo(
         items,
         {
-          autoAlpha: 0,
+          opacity: 0,
           y: preset.y ?? 0,
           x: preset.x ?? 0,
           scale: preset.scale ?? 1,
           ...(useBlur ? { filter: `blur(${preset.blur}px)` } : {}),
         },
         {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           x: 0,
           scale: 1,

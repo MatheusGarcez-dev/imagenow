@@ -197,7 +197,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(245, 244, 240, 0.42);
+  color: rgba(245, 244, 240, 0.66);
 }
 
 .feedback-marquee:hover .feedback-marquee__track {

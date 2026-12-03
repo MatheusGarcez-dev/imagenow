@@ -23,7 +23,7 @@ function BrandMark({ brand, isClone }: { brand: BrandName; isClone: boolean }) {
       alt={isClone ? "" : brandAlt(brand)}
       width={isStellantis ? 407 : 500}
       height={isStellantis ? 138 : 500}
-      loading="eager"
+      loading="lazy"
       decoding="async"
       className={`brand-marquee__logo${isStellantis ? " is-stellantis" : ""}`}
       onError={() => setFailed(true)}

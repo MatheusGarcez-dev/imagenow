@@ -80,7 +80,7 @@ export function AboutPage() {
             <Reveal variant="scale-blur" delay={0.05}>
               <div className="about-page__media">
                 <img
-                  src="/images/about-page-banner.png"
+                  src="/images/about-page-banner.jpg"
                   alt="Equipe da Imagenow operando soluções fotográficas durante evento corporativo."
                   width={1600}
                   height={700}

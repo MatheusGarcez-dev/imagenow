@@ -106,7 +106,7 @@ export function Header() {
         <div className="site-header__shell">
           <Link to="/" className="site-header__logo" aria-label="Imagenow home">
             <img
-              src="/images/logo-imagenow.png"
+              src="/images/logo-imagenow-sm.png"
               alt=""
               width={148}
               height={34}

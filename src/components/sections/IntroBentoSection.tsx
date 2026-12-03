@@ -22,14 +22,22 @@ function ApproachVideo() {
       play();
     };
 
-    play();
     video.addEventListener("ended", restart);
-    video.addEventListener("pause", play);
     video.addEventListener("canplay", play);
 
+    // O vídeo (pesado) só começa a baixar quando a seção se aproxima da tela.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) play();
+        else video.pause();
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(video);
+
     return () => {
+      observer.disconnect();
       video.removeEventListener("ended", restart);
-      video.removeEventListener("pause", play);
       video.removeEventListener("canplay", play);
     };
   }, []);
@@ -42,8 +50,7 @@ function ApproachVideo() {
       muted
       loop
       playsInline
-      autoPlay
-      preload="auto"
+      preload="none"
       aria-label="Ativações Imagenow que entram no ritmo do evento"
     />
   );

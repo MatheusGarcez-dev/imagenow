@@ -99,8 +99,6 @@ export function ContextCardsSection() {
           <a
             href="#solucoes"
             className="contexts-carousel__card"
-            aria-labelledby={labelId}
-            aria-label={`${current.title}. Ir para as soluções.`}
           >
             {contexts.map((item, index) => (
               <div
@@ -113,7 +111,7 @@ export function ContextCardsSection() {
                   alt=""
                   width={900}
                   height={1125}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -167,14 +165,12 @@ export function ContextCardsSection() {
       </div>
 
       {/* Desktop: painéis full-bleed */}
-      <div className="contexts__grid" role="list">
+      <div className="contexts__grid">
         {contexts.map((item) => (
           <a
             key={item.id}
-            role="listitem"
             href="#solucoes"
             className={`contexts__panel contexts__panel--${item.tone}`}
-            aria-label={`${item.title}. Ir para as soluções.`}
           >
             <div className="contexts__media" aria-hidden="true">
               <img

@@ -8,7 +8,7 @@ export function EventRhythmSection() {
         <Reveal variant="scale-blur" duration={1.2} className="event-rhythm__banner">
           <div className="event-rhythm__media" aria-hidden="true">
             <img
-              src="/images/event-rhythm-banner.png"
+              src="/images/event-rhythm-banner.jpg"
               alt=""
               width={1600}
               height={700}

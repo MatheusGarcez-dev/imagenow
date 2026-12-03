@@ -13,7 +13,7 @@ export function AboutPreviewSection() {
         <Reveal variant="scale-blur" duration={1.15} className="about-preview__banner">
           <div className="about-preview__media" aria-hidden="true">
             <img
-              src="/images/Imagem do Codex 23 de set. de 2026, 14_37_46.png"
+              src="/images/about-preview.jpg"
               alt=""
               width={1983}
               height={793}

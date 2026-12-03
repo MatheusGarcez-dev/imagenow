@@ -33,7 +33,7 @@ export function Footer() {
         <Reveal variant="fade-up" className="site-footer__top">
           <div className="site-footer__brand">
             <img
-              src="/images/logo-imagenow.png"
+              src="/images/logo-imagenow-sm.png"
               alt="imagenow"
               width={168}
               height={38}

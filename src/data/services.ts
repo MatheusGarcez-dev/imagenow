@@ -40,7 +40,7 @@ export const services: Service[] = [
     ],
     badges: ["Desenvolvido pela Imagenow"],
     photoFormats: true,
-    image: "/images/services/totem-fotografico.jpg",
+    image: "/images/services/totem-fotografico-opt.jpg",
     imageAlt: "Totem Fotográfico da Imagenow em evento, com convidados interagindo na tela",
     imagePosition: "left center",
     whatsappMessage:
@@ -59,7 +59,7 @@ export const services: Service[] = [
       "Com iluminação adequada e operação orientada, o resultado é um conteúdo de forte apelo visual, pronto para ser compartilhado logo após a captura.",
       "Indicado para eventos, festas e ações de marca que buscam impacto, movimento e presença digital.",
     ],
-    image: "/images/services/plataforma-360-poster.jpg",
+    image: "/images/services/plataforma-360-poster-opt.jpg",
     imageAlt: "Plataforma 360 da Imagenow criando vídeo em evento",
     video: "/images/services/plataforma-360.mp4",
     whatsappMessage: "Olá! Gostaria de conversar sobre a Plataforma 360 para um evento.",
@@ -78,7 +78,7 @@ export const services: Service[] = [
     ],
     badges: ["Desenvolvido pela Imagenow"],
     photoFormats: true,
-    image: "/images/services/selfiemobi.png",
+    image: "/images/services/selfiemobi.jpg",
     imageAlt: "SelfieMobi da Imagenow circulando em evento",
     whatsappMessage: "Olá! Gostaria de conversar sobre o SelfieMobi para um evento.",
     accent: "pink",
@@ -94,7 +94,7 @@ export const services: Service[] = [
       "A dinâmica pode ser adaptada com brindes, vouchers ou outros materiais definidos para a ação, criando uma disputa simples de entender e rápida de realizar.",
       "Indicado para eventos corporativos, feiras, ativações de marca, convenções e ações promocionais.",
     ],
-    image: "/images/services/twister-poster.jpg",
+    image: "/images/services/twister-poster-opt.jpg",
     imageAlt: "Participante dentro da cabine de vento Twister capturando elementos em circulação",
     video: "/images/services/twister.mp4",
     whatsappMessage:
@@ -114,7 +114,7 @@ export const services: Service[] = [
     ],
     badges: ["Desenvolvido pela Imagenow"],
     photoFormats: true,
-    image: "/images/services/selfiemobi-2.png",
+    image: "/images/services/selfiemobi-2.jpg",
     imageAlt: "SelfieMobi 2 com iluminação profissional para eventos",
     whatsappMessage: "Olá! Gostaria de conversar sobre o SelfieMobi 2 para um evento.",
     accent: "violet",
@@ -130,7 +130,7 @@ export const services: Service[] = [
       "A dinâmica é simples: os convidados usam o telefone cenográfico para deixar recados espontâneos ao longo do evento, criando um acervo em áudio para ser revisitado depois.",
       "Indicado para celebrações especiais e ações corporativas com depoimentos, feedbacks ou mensagens de marca.",
     ],
-    image: "/images/services/audio-guestbook.png",
+    image: "/images/services/audio-guestbook.jpg",
     imageAlt: "Áudio Guestbook com telefone cenográfico para mensagens de convidados",
     whatsappMessage:
       "Olá! Gostaria de conversar sobre o Áudio Guestbook para um evento.",
@@ -148,7 +148,7 @@ export const services: Service[] = [
       "Pode funcionar como atração principal ou integrado a outros formatos fotográficos da Imagenow.",
     ],
     badges: ["Desenvolvido pela Imagenow"],
-    image: "/images/services/scrapbook.png",
+    image: "/images/services/scrapbook.jpg",
     imageAlt: "Scrapbook com fotos impressas e mensagens dos convidados em evento",
     whatsappMessage: "Olá! Gostaria de conversar sobre o Scrapbook para um evento.",
     accent: "violet",
@@ -164,7 +164,7 @@ export const services: Service[] = [
       "Podem ser integrados ao Totem Fotográfico, ao SelfieMobi ou ao SelfieMobi 2, ampliando as possibilidades da ativação sem exigir uma estrutura separada.",
       "Também podem funcionar como formato principal em ações digitais e promocionais.",
     ],
-    image: "/images/services/boomerang-gif.png",
+    image: "/images/services/boomerang-gif.jpg",
     imageAlt: "GIF e Boomerang personalizados da Imagenow para eventos",
     whatsappMessage:
       "Olá! Gostaria de conversar sobre GIF / Boomerang para um evento.",
@@ -181,7 +181,7 @@ export const services: Service[] = [
       "A entrega pode incluir efeitos, cortes, câmera lenta, aceleração e elementos gráficos, criando um material pronto para circular em redes sociais ou canais digitais.",
       "Indicado para lançamentos, ações promocionais, ativações de marca e eventos que querem gerar conteúdo ágil.",
     ],
-    image: "/images/services/reelsclip-poster.jpg",
+    image: "/images/services/reelsclip-poster-opt.jpg",
     imageAlt: "ReelsClip da Imagenow com vídeo curto personalizado para evento",
     video: "/images/services/reelsclip.mp4",
     whatsappMessage: "Olá! Gostaria de conversar sobre o ReelsClip para um evento.",
@@ -198,7 +198,7 @@ export const services: Service[] = [
       "Pode ser usado em recepção, apresentações, catálogos digitais, jogos, quizzes, captação de leads, pesquisas e ações interativas.",
       "Indicado para eventos corporativos, feiras e ativações que precisam organizar informações, estimular participação ou oferecer navegação simples.",
     ],
-    image: "/images/services/totem-touch.png",
+    image: "/images/services/totem-touch.jpg",
     imageAlt: "Totem Touch da Imagenow em evento corporativo",
     whatsappMessage:
       "Olá! Gostaria de conversar sobre o Totem Touch para um evento.",
@@ -240,7 +240,7 @@ export const services: Service[] = [
       "Indicado principalmente para casamentos, aniversários, festas intimistas e celebrações que pedem um registro físico mais afetivo.",
     ],
     badges: ["Desenvolvido pela Imagenow"],
-    image: "/images/services/pola-poster.jpg",
+    image: "/images/services/pola-poster-opt.jpg",
     imageAlt: "Registro Pola da Imagenow em celebração, com fotos instantâneas.",
     video: "/images/services/pola.mp4",
     whatsappMessage: "Olá! Gostaria de conversar sobre o Pola para um evento.",
@@ -257,7 +257,7 @@ export const services: Service[] = [
       "São diferentes estilos e possibilidades de transformação artística — como Cartoon, Studio Ghibli, Pixar, Anime, Pixel Art e Bobbie Goods — com compartilhamento digital e opção de impressão na hora.",
       "Uma solução para eventos corporativos, ativações de marca, feiras, convenções e lançamentos.",
     ],
-    image: "/images/IMG_7110.jpeg",
+    image: "/images/IMG_7110-opt.jpg",
     imageAlt:
       "Retrato transformado com inteligência artificial em estilo neon, exemplo de Fotos com IA da Imagenow.",
     whatsappMessage: "Olá! Gostaria de conversar sobre Fotos com IA para um evento.",
@@ -299,7 +299,7 @@ export const services: Service[] = [
       "Podem envolver inteligência artificial, produtos físicos personalizados, formatos de registro, interações digitais ou combinações entre diferentes soluções da Imagenow.",
       "Indicados para marcas, produtoras, assessorias e empresas que precisam de uma entrega menos padronizada.",
     ],
-    image: "/images/services/IMG_7648.jpg",
+    image: "/images/services/IMG_7648-opt.jpg",
     imageAlt: "Bottons personalizados produzidos em um projeto especial da Imagenow",
     whatsappMessage:
       "Olá! Gostaria de conversar sobre Projetos especiais para um evento.",
@@ -369,6 +369,9 @@ export type PhotoFormat = {
   detail: string;
   /** Imagem do formato impresso (PNG/WebP com fundo transparente) */
   image: string;
+  /** Dimensões reais do arquivo (evitam salto de layout) */
+  width: number;
+  height: number;
   preferred?: boolean;
 };
 
@@ -378,6 +381,8 @@ export const photoFormats: PhotoFormat[] = [
     name: "Tirinhas",
     detail: "O clássico do totem. Várias poses na mesma tira.",
     image: "/images/formatos/tirinhas.webp",
+    width: 395,
+    height: 640,
     preferred: true,
   },
   {
@@ -385,36 +390,48 @@ export const photoFormats: PhotoFormat[] = [
     name: "10x15, 1 pose",
     detail: "Uma foto em tamanho cheio para guardar ou emoldurar.",
     image: "/images/formatos/sheet-1.webp",
+    width: 396,
+    height: 589,
   },
   {
     id: "tirinhas-slim",
     name: "Tirinhas Slim",
     detail: "Mais estreita, cabe fácil no bolso e no convite.",
     image: "/images/formatos/tirinhas-slim.webp",
+    width: 576,
+    height: 640,
   },
   {
     id: "mini-polaroid",
     name: "Mini Polaroid 7x5",
     detail: "Quatro poses pequenas em uma folha só.",
     image: "/images/formatos/mini-polaroid.webp",
+    width: 502,
+    height: 640,
   },
   {
     id: "polaroid-slim",
     name: "Polaroid Slim",
     detail: "O recorte polaroid em um formato mais fino.",
     image: "/images/formatos/polaroid-slim.webp",
+    width: 640,
+    height: 407,
   },
   {
     id: "sheet-3",
     name: "10x15, 3 poses",
     detail: "Uma foto maior e duas menores no mesmo papel.",
     image: "/images/formatos/sheet-3.webp",
+    width: 631,
+    height: 424,
   },
   {
     id: "polaroid",
     name: "Polaroid",
     detail: "Foto única com a borda branca que vira lembrança.",
     image: "/images/formatos/polaroid.webp",
+    width: 640,
+    height: 559,
     preferred: true,
   },
   {
@@ -422,6 +439,8 @@ export const photoFormats: PhotoFormat[] = [
     name: "10x15, 4 poses",
     detail: "Quatro recortes iguais na folha 10x15.",
     image: "/images/formatos/sheet-4.webp",
+    width: 623,
+    height: 432,
   },
 ];
 
@@ -430,7 +449,7 @@ export const contexts = [
     id: "eventos-corporativos",
     title: "Eventos corporativos",
     text: "Para convenções, confraternizações, encontros internos, feiras e eventos de relacionamento. Criamos ativações que ajudam a gerar participação, registro e presença de marca durante o evento.",
-    image: "/images/card-celebracoes.webp",
+    image: "/images/card-celebracoes.jpg",
     imageAlt: "Registro fotográfico da Imagenow em celebração social",
     tone: "corporate" as const,
     whatsappMessage:
@@ -440,7 +459,7 @@ export const contexts = [
     id: "acoes-de-marca",
     title: "Ações de marca",
     text: "Para lançamentos, campanhas e ativações promocionais. Soluções visuais que conectam público e marca com presença, conteúdo e lembrança no ponto da ação.",
-    image: "/images/card-eventos.webp",
+    image: "/images/card-eventos.jpg",
     imageAlt: "Ativação fotográfica da Imagenow em evento corporativo",
     tone: "brand" as const,
     whatsappMessage:
@@ -450,7 +469,7 @@ export const contexts = [
     id: "celebracoes-sociais",
     title: "Celebrações sociais",
     text: "Para casamentos, aniversários e festas. Registros impressos, digitais e interativos que envolvem os convidados e seguem como lembrança depois do evento.",
-    image: "/images/card-celebracoes-sociais-v2.jpeg",
+    image: "/images/card-celebracoes-sociais-v2.jpg",
     imageAlt: "Noiva e amigas com óculos divertidos fazendo careta na festa de casamento",
     tone: "social" as const,
     whatsappMessage:

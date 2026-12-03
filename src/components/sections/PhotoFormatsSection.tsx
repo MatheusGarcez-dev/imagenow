@@ -107,6 +107,9 @@ export function PhotoFormatsSection() {
                     className="photo-formats__img"
                     src={format.image}
                     alt={`Formato de impressão ${format.name}: ${format.detail}`}
+                    width={format.width}
+                    height={format.height}
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>

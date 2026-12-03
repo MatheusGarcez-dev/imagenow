@@ -20,7 +20,7 @@ function RatingStars({
   size?: number;
 }) {
   return (
-    <div className="feedback-marquee__stars" aria-label={label}>
+    <div className="feedback-marquee__stars" role="img" aria-label={label}>
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}

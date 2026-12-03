@@ -35,12 +35,62 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/images/banner-1-hero-m.avif"
+      media="(max-width: 767px)"
+      fetchpriority="high"
     />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/images/banner-1-hero.avif"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Montserrat:wght@500..800&family=Syne:wght@600..800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Montserrat:wght@500..800&family=Syne:wght@600..800&display=swap"
+      />
+    </noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!-- Prévia estática do hero: aparece antes do JavaScript e é substituída pelo React. -->
+      <main id="conteudo">
+        <section class="hero">
+          <div class="hero__frame">
+            <div class="hero__slides" aria-hidden="true">
+              <div class="hero__slide">
+                <picture>
+                  <source media="(max-width: 767px)" type="image/avif" srcset="/images/banner-1-hero-m.avif" />
+                  <source media="(max-width: 767px)" type="image/jpeg" srcset="/images/banner-1-hero-m.jpg" />
+                  <source type="image/avif" srcset="/images/banner-1-hero.avif" />
+                  <img src="/images/banner-1-hero.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync" />
+                </picture>
+              </div>
+            </div>
+            <div class="hero__scrim" aria-hidden="true"></div>
+            <div class="hero__content">
+              <h1 class="font-display hero__title">Quando o evento termina,<br /><span class="hero__title-accent">a lembrança continua.</span></h1>
+              <p class="hero__lead">Ativações e registros visuais para eventos, marcas e celebrações.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // A prévia estática é só da home: nas outras rotas o React desenha a página direto.
+      if (location.pathname !== "/") document.getElementById("root").innerHTML = "";
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
