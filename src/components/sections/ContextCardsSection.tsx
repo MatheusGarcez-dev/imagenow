@@ -96,10 +96,7 @@ export function ContextCardsSection() {
             else prev();
           }}
         >
-          <a
-            href="#solucoes"
-            className="contexts-carousel__card"
-          >
+          <div className="contexts-carousel__card">
             {contexts.map((item, index) => (
               <div
                 key={item.id}
@@ -124,8 +121,12 @@ export function ContextCardsSection() {
                 </h3>
               </div>
               <p className="contexts-carousel__text">{current.text}</p>
+              <a href="#solucoes" className="contexts-carousel__cta">
+                Ver soluções
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
+          </div>
 
           <button
             type="button"
@@ -167,9 +168,8 @@ export function ContextCardsSection() {
       {/* Desktop: painéis full-bleed */}
       <div className="contexts__grid">
         {contexts.map((item) => (
-          <a
+          <article
             key={item.id}
-            href="#solucoes"
             className={`contexts__panel contexts__panel--${item.tone}`}
           >
             <div className="contexts__media" aria-hidden="true">
@@ -187,13 +187,13 @@ export function ContextCardsSection() {
               <h3 className="font-display contexts__panel-title">{item.title}</h3>
               <div className="contexts__panel-text-wrap">
                 <p className="contexts__panel-text">{item.text}</p>
-                <span className="contexts__cta">
+                <a href="#solucoes" className="contexts__cta">
                   Ver soluções
                   <span aria-hidden="true">→</span>
-                </span>
+                </a>
               </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>

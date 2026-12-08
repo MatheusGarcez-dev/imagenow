@@ -117,9 +117,8 @@
 
 .contexts-carousel__nav {
   position: absolute;
-  top: 50%;
+  top: 0.85rem;
   z-index: 4;
-  transform: translateY(-50%);
   width: 2.5rem;
   height: 2.5rem;
   display: grid;
@@ -313,6 +312,26 @@
   color: #fff;
 }
 
+.contexts__cta {
+  width: fit-content;
+  text-decoration: none;
+}
+
+.contexts-carousel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
 .contexts__cta span {
   transition: transform 0.45s var(--contexts-ease);
 }
@@ -342,20 +361,20 @@
   }
 
   .contexts__panel:hover .contexts__panel-text-wrap,
-  .contexts__panel:focus-visible .contexts__panel-text-wrap {
+  .contexts__panel:focus-within .contexts__panel-text-wrap {
     grid-template-rows: 1fr;
     opacity: 1;
   }
 
   .contexts__panel:hover .contexts__panel-text,
-  .contexts__panel:focus-visible .contexts__panel-text {
+  .contexts__panel:focus-within .contexts__panel-text {
     margin-top: 0.85rem;
     transform: translate3d(0, 0, 0);
     filter: blur(0);
   }
 
   .contexts__panel:hover .contexts__cta,
-  .contexts__panel:focus-visible .contexts__cta {
+  .contexts__panel:focus-within .contexts__cta {
     margin-top: 1rem;
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -363,36 +382,37 @@
   }
 
   .contexts__panel:hover .contexts__cta span,
-  .contexts__panel:focus-visible .contexts__cta span {
+  .contexts__panel:focus-within .contexts__cta span {
     transform: translateX(0.25rem);
   }
 
   .contexts__panel:hover .contexts__copy,
-  .contexts__panel:focus-visible .contexts__copy {
+  .contexts__panel:focus-within .contexts__copy {
     transform: translate3d(0, -0.65rem, 0);
   }
 
   .contexts__panel:hover .contexts__panel-title,
-  .contexts__panel:focus-visible .contexts__panel-title {
+  .contexts__panel:focus-within .contexts__panel-title {
     transform: translate3d(0, -0.15rem, 0);
   }
 
   .contexts__panel:hover .contexts__media img,
-  .contexts__panel:focus-visible .contexts__media img {
+  .contexts__panel:focus-within .contexts__media img {
     transform: scale(1.09);
     filter: saturate(1.05) contrast(1.06);
   }
 
   .contexts__panel:hover .contexts__scrim::after,
-  .contexts__panel:focus-visible .contexts__scrim::after {
+  .contexts__panel:focus-within .contexts__scrim::after {
     opacity: 1;
   }
 }
 
-.contexts__panel:focus-visible {
+.contexts__cta:focus-visible,
+.contexts-carousel__cta:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: -2px;
-  z-index: 3;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
 }
 
 @media (min-width: 900px) {
@@ -417,8 +437,44 @@
     border-radius: 1.75rem;
   }
 
-  .contexts__panel:focus-visible {
-    outline-offset: 3px;
+}
+
+/* Touch (tablet): texto sempre visível — alinha os títulos entre os cards
+   com subgrid, independente do tamanho de cada texto. */
+@media (min-width: 900px) and (hover: none), (min-width: 900px) and (pointer: coarse) {
+  .contexts__grid {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .contexts__panel {
+    grid-row: 1 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .contexts__copy {
+    position: relative;
+    inset: auto;
+    grid-row: 2 / span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    gap: 0;
+    transform: none;
+  }
+
+  .contexts__panel-title {
+    align-self: end;
+  }
+
+  .contexts__panel-text-wrap {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .contexts__panel-text-wrap .contexts__cta {
+    margin-top: auto;
+    padding-top: 1rem;
   }
 }
 
