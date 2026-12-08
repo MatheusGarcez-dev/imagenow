@@ -129,9 +129,10 @@
 
 .site-footer__still {
   margin: 0;
-  font-family: var(--font-syne);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-logo);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
   color: rgba(245, 244, 240, 0.82);
 }
 

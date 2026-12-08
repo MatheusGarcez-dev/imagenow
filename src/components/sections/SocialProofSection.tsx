@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Star } from "lucide-react";
 import {
   casamentosReviewsUrl,
@@ -36,6 +37,7 @@ function RatingStars({
 
 export function SocialProofSection() {
   const loop = [...testimonials, ...testimonials];
+  const [paused, setPaused] = useState(false);
 
   return (
     <section className="social-proof" aria-labelledby="social-proof-title">
@@ -73,7 +75,14 @@ export function SocialProofSection() {
 
         <Reveal variant="soft" delay={0.12} className="social-proof__card">
           <h3 className="sr-only">Depoimentos de clientes no Google</h3>
-          <div className="feedback-marquee">
+          <div
+            className={`feedback-marquee${paused ? " is-paused" : ""}`}
+            onPointerUp={(event) => {
+              // Toque (touch/caneta): cada toque pausa ou retoma o carrossel.
+              if (event.pointerType !== "mouse") setPaused((value) => !value);
+            }}
+            onMouseLeave={() => setPaused(false)}
+          >
             <ul className="feedback-marquee__track" aria-label="Avaliações do Google">
               {loop.map((item, index) => {
                 const isClone = index >= testimonials.length;

@@ -42,8 +42,15 @@ const VARIANT_FROM: Record<
   soft: { y: 16, blur: 4 },
 };
 
+/** Mobile e tablets (inclusive iPad na horizontal): sem animação de entrada.
+ *  Em touch o ScrollTrigger pode ficar com posições desatualizadas e deixar
+ *  conteúdo invisível (ex.: perguntas do FAQ). */
 function isMobileViewport() {
-  return typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(max-width: 1023px)").matches ||
+    window.matchMedia("(hover: none), (pointer: coarse)").matches
+  );
 }
 
 export function Reveal({

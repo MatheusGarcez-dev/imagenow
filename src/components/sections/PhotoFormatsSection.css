@@ -1,5 +1,7 @@
 .photo-formats {
-  background: #080808;
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(139, 92, 246, 0.22), transparent 60%),
+    linear-gradient(180deg, #1a0a45 0%, var(--purple-deep) 100%);
   color: var(--paper);
   padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
   overflow: clip;
