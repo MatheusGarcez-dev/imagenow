@@ -281,13 +281,22 @@
   line-height: 1.05;
   color: #fff;
   max-width: 11ch;
+  /* Todos os títulos ocupam 2 linhas: mantém o alinhamento entre os cards */
+  min-height: 2.1em;
   transition: transform var(--contexts-duration) var(--contexts-ease);
 }
 
 .contexts__panel-text-wrap {
-  display: grid;
-  grid-template-rows: 1fr;
+  /* Touch: texto sempre visível. A altura mínima é igualada via JS entre os
+     cards, e o "Ver soluções" fica sempre na base. */
+  display: flex;
+  flex-direction: column;
   opacity: 1;
+}
+
+.contexts__panel-text-wrap .contexts__cta {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .contexts__panel-text {
@@ -338,6 +347,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .contexts__panel-text-wrap {
+    display: grid;
+    min-height: 0 !important;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
@@ -358,6 +369,10 @@
 
   .contexts__cta {
     opacity: 0;
+  }
+
+  .contexts__panel-text-wrap .contexts__cta {
+    padding-top: 0;
   }
 
   .contexts__panel:hover .contexts__panel-text-wrap,
@@ -437,45 +452,6 @@
     border-radius: 1.75rem;
   }
 
-}
-
-/* Touch (tablet): texto sempre visível — alinha os títulos entre os cards
-   com subgrid, independente do tamanho de cada texto. */
-@media (min-width: 900px) and (hover: none), (min-width: 900px) and (pointer: coarse) {
-  .contexts__grid {
-    grid-template-rows: minmax(0, 1fr) auto auto;
-  }
-
-  .contexts__panel {
-    grid-row: 1 / span 3;
-    display: grid;
-    grid-template-rows: subgrid;
-  }
-
-  .contexts__copy {
-    position: relative;
-    inset: auto;
-    grid-row: 2 / span 2;
-    display: grid;
-    grid-template-rows: subgrid;
-    gap: 0;
-    transform: none;
-  }
-
-  .contexts__panel-title {
-    align-self: end;
-  }
-
-  .contexts__panel-text-wrap {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-  }
-
-  .contexts__panel-text-wrap .contexts__cta {
-    margin-top: auto;
-    padding-top: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

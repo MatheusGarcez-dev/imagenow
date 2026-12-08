@@ -57,6 +57,49 @@ export function ContextCardsSection() {
   }, [paused, reduced, total]);
 
   const current = contexts[active];
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Tablet/touch (texto sempre visível): iguala a altura do bloco de texto
+  // entre os cards, para títulos, textos e "Ver soluções" ficarem alinhados.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const hoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const columnsMq = window.matchMedia("(min-width: 900px)");
+
+    const equalize = () => {
+      const wraps = Array.from(
+        grid.querySelectorAll<HTMLElement>(".contexts__panel-text-wrap"),
+      );
+      wraps.forEach((el) => (el.style.minHeight = ""));
+      if (hoverMq.matches || !columnsMq.matches) return;
+      const max = Math.max(...wraps.map((el) => el.getBoundingClientRect().height));
+      wraps.forEach((el) => (el.style.minHeight = `${Math.ceil(max)}px`));
+    };
+
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(equalize);
+    };
+
+    schedule();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(grid);
+    // O texto pode mudar de altura sem o grid mudar (ex.: troca de fonte).
+    grid
+      .querySelectorAll(".contexts__panel-text")
+      .forEach((el) => observer.observe(el));
+    hoverMq.addEventListener("change", schedule);
+    columnsMq.addEventListener("change", schedule);
+    document.fonts?.ready.then(schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      hoverMq.removeEventListener("change", schedule);
+      columnsMq.removeEventListener("change", schedule);
+    };
+  }, []);
 
   return (
     <section className="contexts" aria-labelledby="contexts-title">
@@ -166,7 +209,7 @@ export function ContextCardsSection() {
       </div>
 
       {/* Desktop: painéis full-bleed */}
-      <div className="contexts__grid">
+      <div ref={gridRef} className="contexts__grid">
         {contexts.map((item) => (
           <article
             key={item.id}
