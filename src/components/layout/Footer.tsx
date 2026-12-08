@@ -40,7 +40,17 @@ export function Footer() {
               className="site-footer__logo"
               decoding="async"
             />
-            <p className="site-footer__tagline">{siteConfig.tagline}</p>
+            <p className="site-footer__tagline" aria-label={siteConfig.tagline}>
+              <img
+                src="/images/logo-imagenow-sm.png"
+                alt=""
+                width={420}
+                height={71}
+                className="site-footer__tagline-logo"
+                decoding="async"
+              />
+              <span aria-hidden="true">. still happening.</span>
+            </p>
             <p className="site-footer__lead">
               Soluções para eventos corporativos, ações de marca e celebrações sociais.
             </p>

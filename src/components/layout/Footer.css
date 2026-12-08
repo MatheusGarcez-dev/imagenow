@@ -25,10 +25,19 @@
 }
 
 .site-footer__tagline {
+  display: flex;
+  align-items: baseline;
   margin: 0.85rem 0 0;
   font-size: 0.88rem;
   font-style: italic;
   color: #fff;
+}
+
+.site-footer__tagline-logo {
+  display: inline-block;
+  height: 0.8em;
+  width: auto;
+  align-self: center;
 }
 
 .site-footer__lead {
