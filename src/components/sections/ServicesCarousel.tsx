@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Search, Share2, X } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { visibleServices, type Service } from "@/data/services";
@@ -96,6 +96,7 @@ export function ServicesCarousel() {
             Cada formato pode ser personalizado de acordo com a identidade visual, o fluxo do
             público, o espaço disponível e o tipo de entrega que o projeto precisa gerar.
           </p>
+          <ShareSectionButton />
         </Reveal>
 
         <Reveal variant="soft" delay={0.12} className="services__shell">
@@ -197,6 +198,55 @@ export function ServicesCarousel() {
         ))}
       </div>
     </section>
+  );
+}
+
+const SHARE_TITLE = "Imagenow | Soluções para eventos";
+
+/** Compartilha o link da home já ancorado em #solucoes. */
+function ShareSectionButton() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}/#solucoes`;
+
+    // Celulares abrem a folha nativa (WhatsApp, Instagram...); no desktop copia o link.
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: SHARE_TITLE, url });
+        return;
+      } catch (error) {
+        if ((error as DOMException)?.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt("Copie o link:", url);
+      return;
+    }
+    setCopied(true);
+    window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  return (
+    <button
+      type="button"
+      className={`services__share${copied ? " is-copied" : ""}`}
+      onClick={handleShare}
+    >
+      {copied ? (
+        <Check size={16} strokeWidth={2.25} aria-hidden />
+      ) : (
+        <Share2 size={16} strokeWidth={2} aria-hidden />
+      )}
+      <span aria-live="polite">{copied ? "Link copiado" : "Compartilhar"}</span>
+    </button>
   );
 }
 
